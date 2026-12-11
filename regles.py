@@ -177,6 +177,8 @@ def vague(numero):
         envoyer("rancongiciel")
     if numero >= 6:
         envoyer("chiffre")
+    if numero >= 8:
+        envoyer("cheval")
 
 # =============================================================================
 #  ZONE 4 : TES CRÉATIONS (des appels de fonction)
@@ -205,7 +207,7 @@ def vague(numero):
 # dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
 #
 # Exemple : enlève le # au début de la ligne pour l'essayer.
-# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
+creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
 creer_defense("sonde", nom="Sonde Brayan",
     prix=70, degats=10, portee=150, cadence=2,
