@@ -109,6 +109,8 @@ def quand_paquet_touche(defense, paquet, degats):
         degats = degats * 2
     elif defense == "firewall" and paquet == "virus":
         degats = degats / 2
+    elif defense == "firewall" and paquet == "chiffre":
+        degats = 0
     return degats
 
 
@@ -161,7 +163,8 @@ def vague(numero):
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
-
+    if numero >= 6:
+        envoyer("chiffre")
 
 # =============================================================================
 #  ZONE 4 : TES CRÉATIONS (des appels de fonction)
@@ -197,5 +200,8 @@ creer_defense("sonde", nom="Sonde Brayan",
     couleur="rose", forme="viseur")
 creer_amelioration("sonde", "A", nom="Sonde rapide", prix=50, cadence=1)
 creer_amelioration("sonde", "B", nom="Sonde longue portee", prix=45, portee=40)
+creer_paquet("chiffre", nom="Paquet chiffré",
+    vie=80, vitesse=90, attaque=4, recompense=12,
+    couleur="rose", forme="cadenas")
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
